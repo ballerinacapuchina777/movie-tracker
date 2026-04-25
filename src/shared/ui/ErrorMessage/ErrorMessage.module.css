@@ -1,0 +1,40 @@
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-lg);
+  max-width: 480px;
+  margin: var(--spacing-xl) auto;
+}
+
+/* Warning icon drawn with pseudo-element — no external icon library needed */
+.icon {
+  flex-shrink: 0;
+  display: block;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  color: var(--color-error);
+}
+
+.icon::before {
+  content: '⚠';
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-error);
+}
+
+.title {
+  font-weight: 600;
+  color: var(--color-error);
+  margin-bottom: var(--spacing-xs);
+}
+
+.message {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}

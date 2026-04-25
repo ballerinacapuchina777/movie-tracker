@@ -1,0 +1,24 @@
+.wrapper {
+  max-width: 600px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.inputWrap {
+  position: relative;
+}
+
+/* Magnifier icon via ::before */
+.searchIcon::before {
+  content: '🔍';
+  position: absolute;
+  left: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input {
+  padding-left: 2.75rem;
+}
