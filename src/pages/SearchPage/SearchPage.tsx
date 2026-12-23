@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import type { FC } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { MovieCard } from '@/features/movie-card';
@@ -14,7 +14,16 @@ const MIN_QUERY_LENGTH = 2;
 const DEBOUNCE_MS = 400;
 
 export const SearchPage: FC = () => {
-  const [query, setQuery] = useState('');
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+
+  const setQuery = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set('q', value);
+    else next.delete('q');
+    setParams(next, { replace: true });
+  };
+
   const debouncedQuery = useDebounce(query.trim(), DEBOUNCE_MS);
 
   const isQueryValid = debouncedQuery.length >= MIN_QUERY_LENGTH;

@@ -12,13 +12,14 @@ interface WatchlistCardProps {
 }
 
 export const WatchlistCard: FC<WatchlistCardProps> = ({ item, listKey, onRemove }) => {
+  const movieLink = { to: `/movie/${item.id}`, state: { fromApp: true } };
   const posterUrl = item.posterPath
     ? `${TMDB_IMAGE_BASE_URL}/${POSTER_SIZES.medium}${item.posterPath}`
     : null;
 
   return (
     <article className={styles.card}>
-      <Link to={`/movie/${item.id}`} className={styles.posterLink} tabIndex={-1} aria-hidden="true">
+      <Link {...movieLink} className={styles.posterLink} tabIndex={-1} aria-hidden="true">
         {posterUrl ? (
           <img src={posterUrl} alt="" className={styles.poster} loading="lazy" />
         ) : (
@@ -33,7 +34,7 @@ export const WatchlistCard: FC<WatchlistCardProps> = ({ item, listKey, onRemove 
 
       <div className={styles.body}>
         <h3 className={styles.title}>
-          <Link to={`/movie/${item.id}`}>{item.title}</Link>
+          <Link {...movieLink}>{item.title}</Link>
         </h3>
         <p className={styles.year}>{formatDate(item.releaseDate)}</p>
         <button
