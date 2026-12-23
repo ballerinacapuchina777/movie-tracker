@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Spinner } from '@/shared/ui/Spinner';
 import { ErrorMessage } from '@/shared/ui/ErrorMessage';
@@ -14,6 +14,14 @@ import styles from './MoviePage.module.css';
 const TOP_CAST_COUNT = 6;
 
 export const MoviePage: FC = () => {
+  const navigate = useNavigate();
+  const { state } = useLocation();
+
+  const handleBack = () => {
+    if (state?.fromApp) navigate(-1);
+    else navigate('/', { replace: true });
+  };
+
   const { id } = useParams<{ id: string }>();
   const movieId = id ? parseInt(id, 10) : null;
   const isValidId = movieId !== null && !isNaN(movieId);
@@ -98,9 +106,9 @@ export const MoviePage: FC = () => {
       )}
 
       <div className={styles.container}>
-        <Link to="/" className={styles.backLink}>
+        <button type="button" className={styles.backLink} onClick={handleBack}>
           ← Назад
-        </Link>
+        </button>
 
         <div className={styles.content}>
           <aside className={styles.posterSide}>

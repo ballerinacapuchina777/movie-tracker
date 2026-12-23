@@ -10,13 +10,14 @@ interface MovieCardProps {
 }
 
 export const MovieCard: FC<MovieCardProps> = ({ movie }) => {
+  const movieLink = { to: `/movie/${movie.id}`, state: { fromApp: true } };
   const posterUrl = movie.poster_path
     ? `${TMDB_IMAGE_BASE_URL}/${POSTER_SIZES.medium}${movie.poster_path}`
     : null;
 
   return (
     <article className={styles.card}>
-      <Link to={`/movie/${movie.id}`} className={styles.posterLink} tabIndex={-1} aria-hidden="true">
+      <Link {...movieLink} className={styles.posterLink} tabIndex={-1} aria-hidden="true">
         {posterUrl ? (
           <img src={posterUrl} alt="" className={styles.poster} loading="lazy" />
         ) : (
@@ -31,7 +32,7 @@ export const MovieCard: FC<MovieCardProps> = ({ movie }) => {
 
       <div className={styles.body}>
         <h3 className={styles.title}>
-          <Link to={`/movie/${movie.id}`}>{movie.title}</Link>
+          <Link {...movieLink}>{movie.title}</Link>
         </h3>
         <p className={styles.year}>{formatDate(movie.release_date)}</p>
       </div>
