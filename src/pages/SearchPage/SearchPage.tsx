@@ -17,15 +17,17 @@ export const SearchPage: FC = () => {
   const [query, setQuery] = useState('');
   const debouncedQuery = useDebounce(query.trim(), DEBOUNCE_MS);
 
-  const isQueryValid = debouncedQuery.length >= MIN_QUERY_LENGTH;
+  const input = query.trim();
+  const isInputValid = input.length >= MIN_QUERY_LENGTH;
+  const isQueryReady = isInputValid && input === debouncedQuery;
 
-  const { data, isLoading, isFetching, error } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ['search', debouncedQuery],
     queryFn: () => searchMovies(debouncedQuery),
-    enabled: isQueryValid,
+    enabled: isQueryReady,
   });
 
-  const showSkeletons = isQueryValid && (isLoading || isFetching);
+  const showSkeletons = isInputValid && (!isQueryReady || isLoading);
 
   return (
     <main className={styles.page}>
@@ -34,12 +36,12 @@ export const SearchPage: FC = () => {
 
         <MovieSearch value={query} onChange={setQuery} />
 
-        {!query && (
+        {!input && (
           <p className={styles.hint}>Начните вводить название фильма — минимум 2 символа</p>
         )}
 
-        {query && !isQueryValid && (
-          <p className={styles.hint}>Введите ещё {MIN_QUERY_LENGTH - query.trim().length} символ(а)</p>
+        {input && !isInputValid && (
+          <p className={styles.hint}>Введите еще один символ</p>
         )}
 
         {showSkeletons && (
@@ -50,9 +52,11 @@ export const SearchPage: FC = () => {
           </div>
         )}
 
-        {error && <ErrorMessage message="Не удалось выполнить поиск. Попробуйте ещё раз." />}
+        {isQueryReady && error && (
+          <ErrorMessage message="Не удалось выполнить поиск. Попробуйте ещё раз." />
+        )}
 
-        {data && !showSkeletons && (
+        {isQueryReady && data && (
           <>
             {data.results.length === 0 ? (
               <div className={styles.empty}>
