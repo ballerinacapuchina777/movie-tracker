@@ -1,5 +1,7 @@
 # Movie Tracker
 
+[![CI](https://github.com/ballerinacapuchina777/movie-tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ballerinacapuchina777/movie-tracker/actions/workflows/ci.yml)
+
 Веб-приложение для тех, кто выбирает фильм на вечер и ведет список просмотренного. На главной странице собраны фильмы, популярные на этой неделе по данным [TMDB](https://www.themoviedb.org/). В карточке фильма можно посмотреть рейтинг, жанры и актерский состав, добавить фильм в список «Хочу посмотреть» или отметить просмотренным.
 
 **React 19 · TypeScript · React Router · TanStack Query · CSS Modules · Vite**
@@ -41,6 +43,10 @@
 2. Во второй вкладке откройте приложение по тому же адресу. Найдите фильм, которого еще нет в списке.
 3. В карточке фильма нажмите «+ В список просмотра».
 4. Вернитесь в первую вкладку. Фильм должен появиться без перезагрузки страницы и остаться в списке после обновления.
+
+## Автоматические проверки
+
+[GitHub Actions](.github/workflows/ci.yml) проверяет каждый pull request в `main` и каждое обновление `main`. На Ubuntu с Node.js 24 последовательно выполняются `npm ci`, `npm run lint`, `npm test` и `npm run build`. Если проверка завершилась ошибкой, откройте вкладку Actions и выберите шаг с красной отметкой. Для ручного запуска выберите Actions → CI → Run workflow.
 
 ## Автотесты
 
